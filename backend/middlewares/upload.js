@@ -23,15 +23,19 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
+  // Photo de profil
   if (file.fieldname === "photo") {
     if (file.mimetype.startsWith("image/")) {
       return cb(null, true);
     }
-
     return cb(new Error("La photo doit être une image."));
   }
 
-  if (file.fieldname === "cv") {
+  // CV et lettre de motivation : PDF uniquement
+  if (
+    file.fieldname === "cv" ||
+    file.fieldname === "lettreMotivation"
+  ) {
     if (
       file.mimetype === "application/pdf" &&
       path.extname(file.originalname).toLowerCase() === ".pdf"
@@ -39,10 +43,10 @@ const fileFilter = (req, file, cb) => {
       return cb(null, true);
     }
 
-    return cb(new Error("Le CV doit être un fichier PDF."));
+    return cb(new Error("Le CV et la lettre de motivation doivent être au format PDF."));
   }
 
-  cb(new Error("Type de fichier non autorisé."));
+  return cb(new Error("Type de fichier non autorisé."));
 };
 
 const upload = multer({
