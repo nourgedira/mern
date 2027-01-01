@@ -4,10 +4,6 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const Profile = require("../models/Profile");
 
-// ========================================
-// Fonctions utilitaires
-// ========================================
-
 // Générer un token JWT
 const signToken = (id) => {
     return jwt.sign(

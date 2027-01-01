@@ -23,7 +23,6 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
-  // Photo de profil
   if (file.fieldname === "photo") {
     if (file.mimetype.startsWith("image/")) {
       return cb(null, true);
@@ -31,7 +30,6 @@ const fileFilter = (req, file, cb) => {
     return cb(new Error("La photo doit être une image."));
   }
 
-  // CV et lettre de motivation : PDF uniquement
   if (
     file.fieldname === "cv" ||
     file.fieldname === "lettreMotivation"

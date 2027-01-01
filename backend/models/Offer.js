@@ -26,9 +26,10 @@ const offerSchema = new mongoose.Schema(
   default: []
 },
 
+
     type: {
       type: String,
-      enum: ["Stage", "PFE", "Emploi", "Alternance"],
+      enum: ["Stage", "PFE", "CDI", "CDD"],
     },
 
     location: {

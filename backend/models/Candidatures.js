@@ -39,7 +39,7 @@ const applicationSchema = new mongoose.Schema(
     timestamps: true
   }
 );
-
+//postuler plusieurs fois à la même offre
 applicationSchema.index(
   { offer: 1, candidate: 1 },
   { unique: true }
